@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback } from 'react';
 import { Header } from './components/Header';
 import { ImageUploader } from './components/ImageUploader';
@@ -66,14 +65,14 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col items-center p-4 sm:p-6 lg:p-8 font-sans">
-      <div className="w-full max-w-2xl mx-auto">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 font-sans">
+      <div className="w-full max-w-3xl mx-auto">
         <Header />
-        <main className="mt-8 bg-white rounded-xl shadow-lg p-6 sm:p-8 text-center transition-all duration-300">
+        <main className="mt-8 bg-white/70 backdrop-blur-xl rounded-2xl shadow-2xl p-6 sm:p-8 text-center transition-all duration-500 animate-fade-in-up">
           {isLoading && <Spinner />}
           
           {error && (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+            <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg relative mb-6 text-left" role="alert">
               <strong className="font-bold">Error: </strong>
               <span className="block sm:inline">{error}</span>
             </div>
@@ -82,7 +81,7 @@ const App: React.FC = () => {
           {!originalFile && <ImageUploader onImageUpload={handleImageUpload} />}
 
           {originalFile && (
-            <div className="flex flex-col items-center gap-6">
+            <div className="flex flex-col items-center gap-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
                 <ImagePreview title="Original Photo" imageUrl={originalFile.dataUrl} />
                 <ImagePreview 
@@ -105,7 +104,7 @@ const App: React.FC = () => {
             </div>
           )}
         </main>
-        <footer className="text-center text-gray-500 text-sm mt-8">
+        <footer className="text-center text-gray-700/80 text-sm mt-8">
           <p>&copy; {new Date().getFullYear()} AI Passport Photo Creator. All rights reserved.</p>
         </footer>
       </div>
