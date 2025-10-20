@@ -1,0 +1,5 @@
+{
+  "name": "AI Passport Photo Creator",
+  "description": "An application that converts your photo into a professional passport-sized photo with a white background using AI, ready for you to download.",
+  "requestFramePermissions": []
+}
