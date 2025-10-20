@@ -1,15 +1,8 @@
 
 import { GoogleGenAI, Modality, type Part } from "@google/genai";
 
-// FIX: The API key must be obtained exclusively from `process.env.API_KEY` as per the coding guidelines.
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  // FIX: Updated the error message to reflect the correct environment variable name.
-  throw new Error("API_KEY environment variable is not set.");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
+// Fix: Aligned API key handling with Gemini API guidelines by using process.env.API_KEY directly. This resolves the TypeScript error regarding 'import.meta.env'.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 const model = 'gemini-2.5-flash-image';
 
